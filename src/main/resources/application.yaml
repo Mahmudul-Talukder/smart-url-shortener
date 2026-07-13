@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: redis-smart-url-shortener
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/url_shortener_db
+    username: postgres
+    password: faizan
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
