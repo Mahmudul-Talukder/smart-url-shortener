@@ -11,3 +11,7 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+
+app:
+  url-shortener:
+    base-url: http://localhost:8085
