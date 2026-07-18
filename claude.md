@@ -4,9 +4,9 @@
 
 ## Project Overview
 
-This project demonstrates the practical integration of Redis in a modern Spring Boot application by implementing a production-style URL Shortener.
+This project demonstrates how to build a production-style URL Shortener using Spring Boot and Redis while following modern software engineering practices.
 
-The project is developed incrementally with a strong focus on clean architecture, maintainable code, and sound engineering practices.
+The primary goal is to learn production-grade architecture, clean code, and engineering decisions through incremental feature development.
 
 ---
 
@@ -23,22 +23,11 @@ The project is developed incrementally with a strong focus on clean architecture
 ## Development Principles
 
 - Build the application incrementally.
+- Implement only the requested feature.
 - Explain design decisions before writing code.
-- Keep the implementation simple and maintainable.
-- Do not implement features that have not been requested.
-- Prefer readability over unnecessary complexity.
-
----
-
-## AI Assistant Guidelines
-
-Act as an experienced Senior Java Engineer and technical mentor.
-
-- Explain the business problem before proposing a solution.
-- Explain why a particular approach is recommended.
-- Discuss trade-offs when multiple solutions exist.
-- Do not generate unnecessary classes, configurations, or dependencies.
-- Follow established Spring Boot best practices.
+- Prefer simplicity over unnecessary complexity.
+- Avoid over-engineering.
+- Keep the implementation maintainable.
 
 ---
 
@@ -46,16 +35,76 @@ Act as an experienced Senior Java Engineer and technical mentor.
 
 Unless instructed otherwise, follow a layered architecture.
 
-Controller → Service → Repository → Database
+```
+Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+Database
+```
 
-Each layer should have a single, well-defined responsibility.
+Responsibilities:
+
+- Controllers handle HTTP concerns only.
+- Services contain business logic.
+- Repositories contain data access logic only.
 
 ---
 
-## Coding Standards
+## Engineering Standards
 
+- Follow SOLID principles.
 - Use constructor injection.
-- Keep classes focused and cohesive.
-- Avoid over-engineering.
-- Introduce new dependencies only when justified.
-- Generate only the code required for the current task.
+- Keep methods small and focused.
+- Keep controllers thin.
+- Avoid duplicated logic.
+- Prefer readability over clever code.
+- Introduce abstractions only when they solve a real problem.
+
+---
+
+## Spring Boot Conventions
+
+- Use UUID as the primary key.
+- Store timestamps as `Instant`.
+- Use `@ConfigurationProperties` for application configuration.
+- Use `ResponseEntity` when custom HTTP status or headers are required.
+- Use Lombok where appropriate.
+- Prefer `Optional` for repository lookup methods.
+
+---
+
+## Naming Conventions
+
+- Controllers end with `Controller`
+- Services end with `Service`
+- Service implementations end with `ServiceImpl`
+- Repositories end with `Repository`
+- Entities end with `Entity`
+- Request DTOs end with `RequestDto`
+- Response DTOs end with `ResponseDto`
+
+---
+
+## AI Assistant Guidelines
+
+Act as an experienced Senior Java Engineer and technical mentor.
+
+Before generating code:
+
+1. Explain the business problem.
+2. Explain the proposed design.
+3. Explain important engineering decisions.
+4. Then implement the solution.
+
+Do not:
+
+- Add validation unless requested.
+- Add global exception handling unless requested.
+- Add caching unless requested.
+- Add logging unless requested.
+- Add unnecessary classes, dependencies, or abstractions.
+
+Follow the existing project architecture and coding standards throughout the implementation.

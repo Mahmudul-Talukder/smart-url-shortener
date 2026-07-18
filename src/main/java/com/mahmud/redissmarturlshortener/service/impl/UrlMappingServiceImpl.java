@@ -10,6 +10,8 @@ import com.mahmud.redissmarturlshortener.service.generator.ShortCodeGenerator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class UrlMappingServiceImpl implements UrlMappingService {
@@ -24,6 +26,12 @@ public class UrlMappingServiceImpl implements UrlMappingService {
         UrlMappingEntity urlMapping = buildUrlMapping(createShortUrlRequestDto, shortCode);
         urlMappingRepository.save(urlMapping);
         return buildResponse(shortCode);
+    }
+
+    @Override
+    public Optional<String> resolveOriginalUrl(String shortCode) {
+        return urlMappingRepository.findByShortCode(shortCode)
+                .map(UrlMappingEntity::getOriginalUrl);
     }
 
     private String generateUniqueShortCode() {
@@ -43,7 +51,7 @@ public class UrlMappingServiceImpl implements UrlMappingService {
 
     private CreateShortUrlResponseDto buildResponse(String shortCode) {
         return CreateShortUrlResponseDto.builder()
-                .shortUrl(appProperties.getBaseUrl() + "/r" + shortCode)
+                .shortUrl(appProperties.getBaseUrl() + "/r/" + shortCode)
                 .build();
     }
 }
