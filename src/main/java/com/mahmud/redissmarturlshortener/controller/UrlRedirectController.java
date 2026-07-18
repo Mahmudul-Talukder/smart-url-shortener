@@ -1,5 +1,6 @@
 package com.mahmud.redissmarturlshortener.controller;
 
+import com.mahmud.redissmarturlshortener.exception.ResourceNotFoundException;
 import com.mahmud.redissmarturlshortener.service.UrlMappingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -17,10 +18,12 @@ public class UrlRedirectController {
 
     @GetMapping("/r/{shortCode}")
     public ResponseEntity<Void> redirect(@PathVariable String shortCode) {
-        return urlMappingService.resolveOriginalUrl(shortCode)
-                .map(originalUrl -> ResponseEntity.status(HttpStatus.FOUND)
-                        .header(HttpHeaders.LOCATION, originalUrl)
-                        .<Void>build())
-                .orElseGet(() -> ResponseEntity.notFound().build());
+        String originalUrl = urlMappingService.resolveOriginalUrl(shortCode)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Short URL not found: " + shortCode));
+
+        return ResponseEntity.status(HttpStatus.FOUND)
+                .header(HttpHeaders.LOCATION, originalUrl)
+                .build();
     }
 }

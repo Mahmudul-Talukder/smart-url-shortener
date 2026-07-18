@@ -3,6 +3,7 @@ package com.mahmud.redissmarturlshortener.controller;
 import com.mahmud.redissmarturlshortener.dto.CreateShortUrlRequestDto;
 import com.mahmud.redissmarturlshortener.dto.CreateShortUrlResponseDto;
 import com.mahmud.redissmarturlshortener.service.UrlMappingService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class UrlMappingController {
 
     @PostMapping
     public ResponseEntity<CreateShortUrlResponseDto> createShortUrl(
-        @RequestBody CreateShortUrlRequestDto request) {
+        @Valid @RequestBody CreateShortUrlRequestDto request) {
 
         CreateShortUrlResponseDto response =
             urlMappingService.createShortUrl(request);
