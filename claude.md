@@ -88,6 +88,19 @@ Responsibilities:
 
 ---
 
+## Development Workflow
+
+For every non-trivial feature, follow this workflow:
+
+1. Analyze the requirement.
+2. Produce an implementation plan.
+3. Wait for approval before generating code.
+4. Implement only the approved plan.
+5. Do not combine multiple unrelated features in a single implementation.
+6. Keep each feature focused and reviewable.
+
+---
+
 ## AI Assistant Guidelines
 
 Act as an experienced Senior Java Engineer and technical mentor.
